@@ -1,0 +1,1789 @@
+:root {
+  --bg: #FAF6EE;
+  --sand: #F3EBDC;
+  --surface: #FFFFFF;
+  --paper: #FFFDF8;
+  --line: #E4DAC8;
+
+  --ink: #241E17;
+  --ink-2: #4E4337;
+  --muted: #756859;
+
+  --forest: #1B3B28;
+  --forest-deep: #102B1D;
+  --gold: #E6C267;
+
+  --green: #2F6B3F;
+  --green-soft: #ECF5EE;
+  --green-border: #C4DEC9;
+
+  --terra: #C2591A;
+  --terra-hover: #A94B14;
+  --terra-lip: #84390D;
+
+  --alert-bg: #FDF1EE;
+  --alert-border: #D27368;
+  --alert-ink: #9E2F26;
+
+  --shadow-sm: 0 6px 18px rgba(36, 30, 23, 0.06);
+  --shadow-md: 0 16px 36px rgba(27, 59, 40, 0.10);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  color: var(--forest);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+.container-narrow {
+  width: min(780px, 92%);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. Top Marquee Ticker
+   ========================================================================== */
+.marquee {
+  background: var(--forest-deep);
+  color: var(--bg);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(230, 194, 103, 0.25);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+}
+
+.marquee-star {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   2. Sticky Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--green);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text strong {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  color: var(--forest);
+}
+
+.brand-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: color 0.15s ease;
+}
+
+.header-nav a:hover {
+  color: var(--terra);
+}
+
+.btn-header {
+  background: var(--terra);
+  color: #FFFFFF !important;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 0 var(--terra-lip);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.btn-header:hover {
+  background: var(--terra-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Kickers & Buttons
+   ========================================================================== */
+.kicker {
+  display: inline-block;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  color: var(--terra);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.kicker-plain {
+  display: inline-block;
+  color: var(--terra);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.kicker-gold {
+  background: rgba(230, 194, 103, 0.14);
+  border-color: rgba(230, 194, 103, 0.45);
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.btn-cta {
+  background: var(--terra);
+  color: #FFFFFF;
+  padding: 17px 28px;
+  font-size: 17.5px;
+  letter-spacing: 0.01em;
+  border-radius: 12px;
+  box-shadow: 0 5px 0 var(--terra-lip), 0 12px 24px rgba(194, 89, 26, 0.24);
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-cta:hover {
+  background: var(--terra-hover);
+}
+
+.btn-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--terra-lip), 0 6px 14px rgba(194, 89, 26, 0.20);
+}
+
+.btn-full {
+  width: 100%;
+  font-size: 18px;
+  padding: 18px 24px;
+}
+
+.btn-sm {
+  padding: 11px 16px;
+  font-size: 14.5px;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   3. Hero
+   ========================================================================== */
+.hero {
+  background: linear-gradient(180deg, #FDF8EE 0%, #F6EFE0 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 46px 0 56px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 4.3vw, 48px);
+  margin-bottom: 18px;
+}
+
+.hero h1 em {
+  color: var(--terra);
+  font-style: italic;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+}
+
+.hero-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hero-micro {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.hero-micro s {
+  color: var(--muted);
+}
+
+.hero-micro strong {
+  color: var(--green);
+  font-size: 19px;
+}
+
+.trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trust-pills span {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-md);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.hero-card img {
+  border-radius: 12px;
+  width: 100%;
+}
+
+.hero-card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.hero-card-meta div strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  color: var(--forest);
+}
+
+.hero-card-meta div span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Sections Base & Grids
+   ========================================================================== */
+.section {
+  padding: 66px 0;
+}
+
+.section-sand {
+  background: var(--sand);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-white {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-bonus {
+  background: var(--forest);
+  color: #FFFFFF;
+}
+
+.sec-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 36px auto;
+}
+
+.sec-head h2 {
+  font-size: clamp(27px, 3.4vw, 37px);
+  margin-bottom: 12px;
+}
+
+.sec-head p {
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.head-light h2 {
+  color: #FFFFFF;
+}
+
+.head-light p {
+  color: #E7E0D3;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   4. Carta de Abertura (Storytelling)
+   ========================================================================== */
+.story-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-sm);
+}
+
+.story-card h2 {
+  font-size: clamp(26px, 3.2vw, 34px);
+  margin-bottom: 18px;
+}
+
+.story-card p {
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+
+.story-sign {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--forest);
+  margin: 20px 0 22px 0;
+}
+
+.story-photo {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   5. Qualificação + Desqualificação
+   ========================================================================== */
+.who-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.check-stack {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.check-stack li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--ink-2);
+}
+
+.check-icon {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.not-for-box {
+  background: var(--forest);
+  color: #F4EFE6;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid rgba(230, 194, 103, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.not-for-box h3 {
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.not-for-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px 0;
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.not-for-list li {
+  padding-left: 24px;
+  position: relative;
+  color: #EAE4D8;
+}
+
+.not-for-list li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  color: #F28B82;
+  font-weight: 700;
+}
+
+.not-for-note {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--gold);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #FAF6EE;
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Os 3 Erros + Mecanismo + Pills
+   ========================================================================== */
+.step-tag {
+  display: inline-block;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  color: var(--terra);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.mech-box {
+  margin-top: 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--terra);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mech-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 24px auto;
+}
+
+.mech-head h3 {
+  font-size: clamp(23px, 2.8vw, 30px);
+  margin-bottom: 10px;
+}
+
+.mech-head p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.mech-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.pillar-card strong {
+  display: block;
+  color: var(--forest);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.pills-title {
+  text-align: center;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   7. Carrossel de Prints Reais
+   ========================================================================== */
+.carousel-hint {
+  text-align: center;
+  color: var(--terra);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 14px;
+  scrollbar-width: thin;
+}
+
+.print-slide {
+  flex: 0 0 calc(33.333% - 14px);
+  min-width: 290px;
+  scroll-snap-align: start;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.print-thumb-btn {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+}
+
+.print-thumb-btn img {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+
+.zoom-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(27, 59, 40, 0.90);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.print-slide figcaption {
+  padding: 16px;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.print-slide figcaption strong {
+  color: var(--forest);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.car-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--forest);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.car-btn:hover {
+  background: var(--sand);
+}
+
+.car-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.car-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #CFC5B4;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.car-dot.active {
+  background: var(--terra);
+  width: 24px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   8. Anatomia da Página Modelo
+   ========================================================================== */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.anatomy-print {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.anatomy-print img {
+  border-radius: 8px;
+}
+
+.anatomy-notes {
+  display: grid;
+  gap: 14px;
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.note-alert {
+  background: var(--alert-bg);
+  border-color: var(--alert-border);
+}
+
+.note-num {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #FFFFFF;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-alert .note-num {
+  background: var(--alert-ink);
+}
+
+.note-card h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.note-card p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.center-cta {
+  text-align: center;
+  margin-top: 34px;
+}
+
+.center-cta p {
+  margin: 10px 0 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   9. Capítulos
+   ========================================================================== */
+.chap-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.chap-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.chap-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--terra);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chap-badge {
+  background: var(--green-soft);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.chap-item h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.chap-item p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   10. Receita de Presente (Reciprocidade)
+   ========================================================================== */
+.gift-recipe {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--terra);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+}
+
+.gift-top {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.gift-top img {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  width: 100%;
+  object-fit: cover;
+}
+
+.gift-top h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.gift-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gift-meta span {
+  background: var(--sand);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-2);
+}
+
+.gift-cols {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 22px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.gift-cols h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.gift-cols ul,
+.gift-cols ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.gift-cols li + li {
+  margin-top: 6px;
+}
+
+.gift-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.gift-tip {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.gift-alert {
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.gift-tip strong {
+  display: block;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+
+.gift-alert strong {
+  display: block;
+  color: var(--alert-ink);
+  margin-bottom: 4px;
+}
+
+.gift-hook {
+  margin: 20px 0 0 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+/* ==========================================================================
+   11. Bônus Gratuitos (Faixa Escura)
+   ========================================================================== */
+.bonus-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(230, 194, 103, 0.30);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+}
+
+.bonus-card img {
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto 16px auto;
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.bonus-val {
+  font-size: 14.5px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.bonus-val strong {
+  color: #86EFAC;
+  margin-left: 6px;
+}
+
+.bonus-card h3 {
+  color: #FFFFFF;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.bonus-card p {
+  margin: 0;
+  color: #E7E0D3;
+  font-size: 15.5px;
+}
+
+.bonus-total-bar {
+  margin-top: 28px;
+  background: var(--sand);
+  color: var(--forest);
+  border-radius: var(--radius-md);
+  padding: 16px 22px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.bonus-total-bar s {
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.bonus-total-bar span {
+  color: var(--green);
+}
+
+/* ==========================================================================
+   12. Quem é o Seu Zé + Stats
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.about-photo-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.about-photo-card img {
+  border-radius: 12px;
+  width: 100%;
+}
+
+.about-caption {
+  padding: 12px 6px 4px 6px;
+}
+
+.about-caption strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  color: var(--forest);
+}
+
+.about-caption span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.about-copy h2 {
+  font-size: clamp(27px, 3.3vw, 36px);
+  margin-bottom: 16px;
+}
+
+.about-copy p {
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+
+.pull-quote {
+  border-left: 4px solid var(--terra);
+  padding: 8px 0 8px 18px;
+  margin: 20px 0 24px 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--forest);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.stat-box b {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-size: 25px;
+  color: var(--terra);
+  line-height: 1.1;
+}
+
+.stat-box span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   13. Depoimentos
+   ========================================================================== */
+.rev-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rev-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rev-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold);
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rev-head strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--forest);
+}
+
+.rev-head span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.rev-stars {
+  color: #D48806;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.rev-card p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+
+/* ==========================================================================
+   14. Oferta + Selos + Garantia + Caixa Honesta
+   ========================================================================== */
+.offer-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.offer-card {
+  background: var(--surface);
+  border: 2px solid var(--forest);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-md);
+}
+
+.offer-card h2 {
+  text-align: center;
+  font-size: clamp(27px, 3.3vw, 35px);
+  margin-bottom: 18px;
+}
+
+.offer-preview-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.offer-preview-row img {
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  aspect-ratio: 210 / 297;
+  object-fit: cover;
+}
+
+.offer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px 0;
+}
+
+.offer-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 16px;
+}
+
+.offer-list li span:last-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.offer-list li s {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 6px;
+}
+
+.price-panel {
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.price-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.price-old {
+  font-size: 15.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.off-pill {
+  background: var(--forest);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.price-main {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(46px, 6vw, 58px);
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.05;
+}
+
+.price-sub {
+  font-size: 15.5px;
+  color: var(--ink-2);
+  margin-top: 6px;
+}
+
+.payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Selos Esmeralda + Dourado */
+.selos-box {
+  margin-top: 22px;
+  background: #0F3526;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  color: #E6F0EA;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.selo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selo-item svg {
+  flex-shrink: 0;
+}
+
+.selo-item strong {
+  display: block;
+  color: var(--gold);
+  font-size: 15.5px;
+}
+
+.selo-item span {
+  font-size: 14px;
+  color: #DCE9E2;
+}
+
+/* Garantia & Anti-Urgência Falsa */
+.guar-card {
+  margin-top: 22px;
+  background: var(--green-soft);
+  border: 1.5px solid var(--green-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.seal-7 {
+  flex: 0 0 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 3px double var(--gold);
+}
+
+.seal-7 span {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.seal-7 strong {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.guar-card h3 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.guar-card p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.honest-box {
+  margin-top: 18px;
+  background: var(--paper);
+  border: 2px dashed var(--terra);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.honest-box strong {
+  color: var(--terra);
+}
+
+/* ==========================================================================
+   15. FAQ Acordeão
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+}
+
+.faq-list summary {
+  list-style: none;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--forest);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--terra);
+  flex-shrink: 0;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+}
+
+.faq-list p {
+  margin: 12px 0 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   16. CTA Final + Footer + Sticky Mobile + Lightbox
+   ========================================================================== */
+.final-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.final-card img {
+  border-radius: var(--radius-md);
+  width: 100%;
+  object-fit: cover;
+}
+
+.final-card h2 {
+  font-size: clamp(25px, 3vw, 33px);
+  margin-bottom: 12px;
+}
+
+.final-card p {
+  color: var(--ink-2);
+  margin-bottom: 20px;
+}
+
+.footer {
+  background: var(--forest-deep);
+  color: #D7D0C4;
+  text-align: center;
+  padding: 40px 0 46px 0;
+  font-size: 14px;
+}
+
+.footer-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.footer-legal {
+  max-width: 780px;
+  margin: 0 auto 14px auto;
+  border: 1px dashed rgba(230, 194, 103, 0.35);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: #E7E0D3;
+}
+
+.sticky-mobile {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: var(--forest);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(230, 194, 103, 0.35);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.sticky-mobile > div {
+  min-width: 0;
+}
+
+.sticky-mobile small {
+  display: block;
+  font-size: 12px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.sticky-mobile strong {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.sticky-mobile .btn-cta {
+  width: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  box-shadow: 0 3px 0 var(--terra-lip);
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(16, 24, 19, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox-dialog {
+  position: relative;
+  max-width: 760px;
+  width: 100%;
+  max-height: 92vh;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-dialog img {
+  max-height: 76vh;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.lightbox-caption {
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: var(--terra);
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .header-nav a:not(.btn-header) {
+    display: none;
+  }
+
+  .hero {
+    padding: 32px 0 42px 0;
+  }
+
+  .hero-grid,
+  .who-grid,
+  .anatomy-grid,
+  .gift-top,
+  .gift-cols,
+  .gift-boxes,
+  .about-grid,
+  .final-card,
+  .grid-3,
+  .grid-2,
+  .mech-pillars,
+  .selos-box {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .print-slide {
+    flex: 0 0 85%;
+    min-width: 260px;
+  }
+
+  .guar-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .offer-card,
+  .story-card,
+  .gift-recipe,
+  .mech-box {
+    padding: 22px 18px;
+  }
+
+  .offer-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sticky-mobile {
+    display: flex;
+  }
+
+  .footer {
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-cta-wrap {
+    align-items: stretch;
+  }
+
+  .btn-cta:not(.sticky-mobile .btn-cta) {
+    width: 100%;
+    font-size: 16.5px;
+    padding: 16px 20px;
+  }
+
+  .offer-preview-row {
+    gap: 8px;
+  }
+}
