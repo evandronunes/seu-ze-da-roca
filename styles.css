@@ -86,6 +86,10 @@ a {
   margin: 0 auto;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    1. Top Marquee Ticker
    ========================================================================== */
@@ -583,6 +587,16 @@ a {
   margin-bottom: 14px;
 }
 
+.not-for-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.not-for-title svg {
+  flex-shrink: 0;
+}
+
 .not-for-list {
   list-style: none;
   padding: 0;
@@ -679,6 +693,16 @@ a {
   margin-bottom: 6px;
 }
 
+.pillar-card .pillar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-card .pillar-title svg {
+  flex-shrink: 0;
+}
+
 .pillar-card p {
   margin: 0;
   font-size: 15px;
@@ -727,8 +751,13 @@ a {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 14px;
-  scrollbar-width: thin;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
 }
 
 .print-slide {
@@ -931,20 +960,23 @@ a {
 }
 
 .chap-num {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--terra);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .chap-badge {
   background: var(--green-soft);
   color: var(--forest);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .chap-item h3 {
@@ -1135,8 +1167,13 @@ a {
   margin-right: 8px;
 }
 
-.bonus-total-bar span {
+.bonus-total-bar span.btb-new,
+.bonus-total-bar span.btb-new strong {
   color: var(--green);
+}
+
+.btb-arrow {
+  margin: 0 4px;
 }
 
 /* ==========================================================================
@@ -1229,6 +1266,16 @@ a {
 /* ==========================================================================
    13. Depoimentos
    ========================================================================== */
+.rev-swipe-hint {
+  display: none;
+}
+
+.rev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
 .rev-card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1536,9 +1583,18 @@ a {
 .faq-list summary::after {
   content: "+";
   font-family: 'Inter', sans-serif;
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--terra);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   flex-shrink: 0;
 }
 
@@ -1617,12 +1673,26 @@ a {
   z-index: 45;
   background: var(--forest);
   color: #FFFFFF;
-  padding: 10px 16px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   border-top: 1px solid rgba(230, 194, 103, 0.35);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sticky-mobile.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.lightbox-open .sticky-mobile {
+  display: none !important;
 }
 
 .sticky-mobile > div {
@@ -1655,7 +1725,7 @@ a {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 100;
   background: rgba(16, 24, 19, 0.88);
   display: none;
   align-items: center;
@@ -1714,12 +1784,40 @@ a {
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
-  .header-nav a:not(.btn-header) {
+  .site-header {
+    position: static;
+  }
+
+  .header-inner {
+    padding: 8px 0;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-text strong {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .brand-text span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .header-nav {
     display: none;
   }
 
   .hero {
-    padding: 32px 0 42px 0;
+    padding: 26px 0 38px 0;
   }
 
   .hero-grid,
@@ -1742,8 +1840,8 @@ a {
   }
 
   .print-slide {
-    flex: 0 0 85%;
-    min-width: 260px;
+    flex: 0 0 84%;
+    min-width: 0;
   }
 
   .guar-card {
@@ -1768,7 +1866,255 @@ a {
   }
 
   .footer {
-    padding-bottom: 120px;
+    padding-bottom: 104px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 42px 0;
+  }
+
+  .sec-head {
+    margin-bottom: 24px;
+  }
+
+  .sec-head h2 {
+    font-size: clamp(23px, 6.2vw, 32px);
+  }
+
+  .rev-swipe-hint {
+    display: block;
+    text-align: center;
+    color: var(--terra);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .rev-grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 6px;
+  }
+
+  .rev-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rev-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+    line-height: 1.58;
+  }
+
+  .marquee {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+
+  .hero {
+    padding: 20px 0 32px 0;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .kicker {
+    font-size: 11px;
+    padding: 5px 10px;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 7.1vw, 34px);
+    line-height: 1.13;
+    margin-bottom: 12px;
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    line-height: 1.52;
+    margin-bottom: 18px;
+  }
+
+  .hero-cta-wrap {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .hero-micro {
+    font-size: 14.5px;
+  }
+
+  .hero-micro strong {
+    font-size: 17.5px;
+  }
+
+  .trust-pills {
+    gap: 7px;
+  }
+
+  .trust-pills span {
+    font-size: 13px;
+    padding: 5px 11px;
+  }
+
+  .story-photo {
+    margin: 16px 0 18px 0;
+    max-height: 240px;
+  }
+
+  .check-stack li {
+    padding: 13px 14px;
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .not-for-box {
+    padding: 20px 16px;
+  }
+
+  .card {
+    padding: 18px 16px;
+  }
+
+  .pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .pill {
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .print-slide {
+    flex: 0 0 82%;
+  }
+
+  .carousel-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .car-dots {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .car-btn {
+    flex: 1;
+    white-space: nowrap;
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .gift-meta {
+    gap: 6px;
+  }
+
+  .gift-meta span {
+    font-size: 12px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+
+  .bonus-card img {
+    max-width: 190px;
+  }
+
+  .bonus-total-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 16px;
+    padding: 14px 16px;
+  }
+
+  .btb-arrow {
+    display: none;
+  }
+
+  .about-photo-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    padding: 14px;
+  }
+
+  .about-photo-card img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+    border: 2px solid var(--green);
+  }
+
+  .about-caption {
+    padding: 0;
+  }
+
+  .faq-list details {
+    padding: 14px 16px;
+  }
+
+  .faq-list summary {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .footer-legal {
+    text-align: left;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .lightbox {
+    padding: 10px;
+  }
+
+  .lightbox-dialog {
+    padding: 10px;
+    max-height: 94vh;
+    overflow-y: auto;
+  }
+
+  .lightbox-close {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    z-index: 5;
+  }
+
+  .lightbox-dialog img {
+    width: 100%;
+    max-height: none;
   }
 }
 
@@ -1779,11 +2125,52 @@ a {
 
   .btn-cta:not(.sticky-mobile .btn-cta) {
     width: 100%;
-    font-size: 16.5px;
-    padding: 16px 20px;
+    font-size: 16px;
+    padding: 15px 18px;
+  }
+
+  .hero-card {
+    max-width: 300px;
+    padding: 10px;
+  }
+
+  .hero-card-meta div strong {
+    font-size: 16px;
+  }
+
+  .hero-card-meta div span {
+    font-size: 11.5px;
+    white-space: nowrap;
   }
 
   .offer-preview-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 280px;
+    margin: 0 auto 20px auto;
+  }
+
+  .price-badge-row {
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
+  }
+
+  .payment-icons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  .selos-box {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .selo-item svg {
+    width: 38px;
+    height: 38px;
   }
 }

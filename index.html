@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- 1. TOP MARQUEE TICKER -->
@@ -71,19 +71,19 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="kicker">CADERNO DA ROÇA • +50 ANOS DE TRADIÇÃO • EDIÇÃO ILUSTRADA</span>
+        <span class="kicker">CADERNO DA ROÇA • +50 ANOS DE TRADIÇÃO</span>
         <h1>
           O caderno da minha avó organizado em <em>150 receitas ilustradas</em> pra sua família usar todo dia.
         </h1>
         <p class="hero-sub">
-          Do <strong>Seu Zé da Roça</strong>, 74 anos, interior de Minas. Cada receita vem com
-          <strong>foto real do preparo</strong>, ícones nos ingredientes, <strong>letra grande para ler no celular sem dar zoom</strong>,
-          horário certo e um quadro claro avisando quem não deve usar.
+          Do <strong>Seu Zé da Roça</strong>, 74 anos, interior de Minas. Cada receita traz
+          <strong>foto real do preparo</strong>, ícones visuais, <strong>letra grande</strong>,
+          horário certo e quadro de quem não deve usar.
         </p>
         <div class="hero-cta-wrap">
-          <a href="#oferta" class="btn btn-cta">QUERO AS 150 RECEITAS + 3 BÔNUS POR R$ 9,90 →</a>
+          <a href="#oferta" class="btn btn-cta">QUERO O LIVRO + 3 BÔNUS POR R$ 9,90 →</a>
           <div class="hero-micro">
-            De <s>R$ 168,00</s> em guia + bônus por apenas <strong>R$ 9,90</strong> · Pagamento único · Acesso imediato
+            De <s class="nowrap">R$ 168,00</s> por apenas <strong class="nowrap">R$ 9,90</strong> · Pagamento único · Acesso imediato
           </div>
         </div>
         <div class="trust-pills">
@@ -103,8 +103,8 @@
           />
           <div class="hero-card-meta">
             <div><strong>177 pág.</strong><span>PDF ilustrado</span></div>
-            <div><strong>150</strong><span>receitas passo a passo</span></div>
-            <div><strong>+3 Bônus</strong><span>inclusos grátis</span></div>
+            <div><strong>150</strong><span>receitas</span></div>
+            <div><strong>+3 Bônus</strong><span>grátis hoje</span></div>
           </div>
         </div>
       </div>
@@ -120,6 +120,14 @@
         <p>
           Você levanta da cadeira de manhã e o joelho reclama? Passa a noite virando de um lado pro outro sem achar sono, ou come um jantar simples e fica com a barriga estufada, pesada?
         </p>
+        <img
+          src="assets/web/ilustra-carta-ze.webp"
+          alt="Mãos do Seu Zé preparando ervas frescas com caneca de chá fumegante"
+          class="story-photo"
+          loading="lazy"
+          width="960"
+          height="540"
+        />
         <p>
           Por aqui todo mundo me chama de <strong>Seu Zé da Roça</strong>. Cresci no interior de Minas Gerais vendo minha mãe e minha avó abrirem um caderno surrado de capa dura toda vez que alguém em casa precisava de alívio — fosse uma compressa morna de sal grosso com alecrim, um xarope de guaco pro peito carregado ou um chazinho de orégano depois do jantar.
         </p>
@@ -133,14 +141,6 @@
           Passe um café ou faça um bule de chá,<br />
           um abraço apertado do Seu Zé.
         </div>
-        <img
-          src="assets/web/ilustra-carta-ze.webp"
-          alt="Mãos do Seu Zé preparando ervas frescas com caneca de chá fumegante"
-          class="story-photo"
-          loading="lazy"
-          width="960"
-          height="540"
-        />
       </article>
     </div>
   </section>
@@ -180,7 +180,13 @@
         </div>
 
         <aside class="not-for-box">
-          <h3>⛔ Não é pra você se…</h3>
+          <h3 class="not-for-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="#E6C267" stroke-width="2" />
+              <path d="M7.5 12H16.5" stroke="#E6C267" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            Não é pra você se…
+          </h3>
           <ul class="not-for-list">
             <li>Você procura promessa milagrosa de “cura em 24 horas” sem rotina e sem bom senso.</li>
             <li>Você acha que chá caseiro substitui consulta médica, exame ou o remédio receitado pelo seu doutor.</li>
@@ -230,15 +236,33 @@
 
         <div class="mech-pillars">
           <div class="pillar-card">
-            <strong>📖 Organizado por queixa</strong>
+            <strong class="pillar-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" stroke="#1B3B28" stroke-width="1.9" stroke-linejoin="round" />
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" stroke="#1B3B28" stroke-width="1.9" stroke-linejoin="round" />
+              </svg>
+              Organizado por queixa
+            </strong>
             <p>6 capítulos diretos ao ponto: você encontra o que precisa em 10 segundos no sumário clicável.</p>
           </div>
           <div class="pillar-card">
-            <strong>🥄 Medida caseira de cozinha</strong>
+            <strong class="pillar-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <ellipse cx="14.5" cy="7.5" rx="4.5" ry="3.5" transform="rotate(-35 14.5 7.5)" stroke="#C2591A" stroke-width="1.9" />
+                <path d="M11 11L4.5 17.5a1.5 1.5 0 0 0 2.1 2.1L13.1 13.1" stroke="#C2591A" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              Medida caseira de cozinha
+            </strong>
             <p>Colher de sopa, xícara de 200 ml e rodelas — nada de balança de laboratório ou ingrediente caro.</p>
           </div>
           <div class="pillar-card">
-            <strong>🛡️ Quadro “Olho vivo”</strong>
+            <strong class="pillar-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.6-3 8.4-7 9.9-4-1.5-7-5.3-7-9.9V6l7-3Z" stroke="#1B3B28" stroke-width="1.9" stroke-linejoin="round" />
+                <path d="M9.5 12l1.8 1.8 3.4-3.6" stroke="#C2591A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Quadro “Olho vivo”
+            </strong>
             <p>Toda receita traz orientação de conservação em vidro e restrições claras para proteger toda a família.</p>
           </div>
         </div>
@@ -449,7 +473,7 @@
       <div class="grid-2">
         <article class="chap-item">
           <div class="chap-meta">
-            <span class="chap-num">Capítulo 1 • #001 a #025</span>
+            <span class="chap-num">Cap. 1 • #001 a #025</span>
             <span class="chap-badge">25 RECEITAS</span>
           </div>
           <h3>Dores no Corpo, Joelhos e Articulações</h3>
@@ -458,7 +482,7 @@
 
         <article class="chap-item">
           <div class="chap-meta">
-            <span class="chap-num">Capítulo 2 • #026 a #050</span>
+            <span class="chap-num">Cap. 2 • #026 a #050</span>
             <span class="chap-badge">25 RECEITAS</span>
           </div>
           <h3>Fígado, Digestão, Intestino e Desinchaço</h3>
@@ -467,7 +491,7 @@
 
         <article class="chap-item">
           <div class="chap-meta">
-            <span class="chap-num">Capítulo 3 • #051 a #075</span>
+            <span class="chap-num">Cap. 3 • #051 a #075</span>
             <span class="chap-badge">25 RECEITAS</span>
           </div>
           <h3>Açúcar, Pressão e Circulação</h3>
@@ -476,7 +500,7 @@
 
         <article class="chap-item">
           <div class="chap-meta">
-            <span class="chap-num">Capítulo 4 • #076 a #100</span>
+            <span class="chap-num">Cap. 4 • #076 a #100</span>
             <span class="chap-badge">25 RECEITAS</span>
           </div>
           <h3>Respiração, Garganta e Imunidade</h3>
@@ -485,7 +509,7 @@
 
         <article class="chap-item">
           <div class="chap-meta">
-            <span class="chap-num">Capítulo 5 • #101 a #125</span>
+            <span class="chap-num">Cap. 5 • #101 a #125</span>
             <span class="chap-badge">25 RECEITAS</span>
           </div>
           <h3>Sono Reparador, Calma e Energia</h3>
@@ -494,7 +518,7 @@
 
         <article class="chap-item">
           <div class="chap-meta">
-            <span class="chap-num">Capítulo 6 • #126 a #150</span>
+            <span class="chap-num">Cap. 6 • #126 a #150</span>
             <span class="chap-badge">25 RECEITAS</span>
           </div>
           <h3>Pele, Unhas, Cabelos e Cuidados Caseiros</h3>
@@ -508,7 +532,7 @@
   <section class="section">
     <div class="container container-narrow">
       <div class="sec-head">
-        <span class="kicker">PRESENTE DO SEU ZÉ ANTES MESMO DE VOCÊ COMPRAR</span>
+        <span class="kicker">PRESENTE DO SEU ZÉ • CAPÍTULO 2</span>
         <h2>Experimente hoje uma receita completa tirada direto do Capítulo 2</h2>
         <p>Pra você ver com os próprios olhos como cada página é clara, direta e fácil de fazer na sua cozinha.</p>
       </div>
@@ -529,8 +553,8 @@
               Auxilia na digestão após o jantar e ajuda a aliviar a sensação de estufamento e gases noturnos antes de deitar.
             </p>
             <div class="gift-meta">
-              <span>⏱️ 10 minutos</span>
-              <span>☕ 1 xícara (200 ml)</span>
+              <span>⏱️ 10 min</span>
+              <span>☕ 1 xícara (200ml)</span>
               <span>🌿 Pós-jantar</span>
             </div>
           </div>
@@ -589,11 +613,11 @@
           <img
             src="assets/web/bonus-01-feira.webp"
             alt="Capa Bônus 1 Lista de Compras da Feira do Seu Zé da Roça"
-            loading="lazy"
+            decoding="async"
             width="640"
             height="905"
           />
-          <div class="bonus-val">De <s>R$ 27,00</s> por <strong>GRÁTIS HOJE</strong></div>
+          <div class="bonus-val">De <s class="nowrap">R$ 27,00</s> por <strong class="nowrap">GRÁTIS HOJE</strong></div>
           <h3>Lista de Compras da Feira</h3>
           <p>8 páginas ilustradas com 45 ingredientes em 5 categorias da feira, preço médio, como conservar e um Kit Inicial de 15 itens para gastar pouco.</p>
         </article>
@@ -602,11 +626,11 @@
           <img
             src="assets/web/bonus-02-socorros.webp"
             alt="Capa Bônus 2 Primeiros Socorros Naturais em Casa do Seu Zé da Roça"
-            loading="lazy"
+            decoding="async"
             width="640"
             height="905"
           />
-          <div class="bonus-val">De <s>R$ 27,00</s> por <strong>GRÁTIS HOJE</strong></div>
+          <div class="bonus-val">De <s class="nowrap">R$ 27,00</s> por <strong class="nowrap">GRÁTIS HOJE</strong></div>
           <h3>Primeiros Socorros Naturais</h3>
           <p>18 páginas ilustradas com semáforo de triagem, 15 protocolos seguros para os primeiros 15 minutos, cartão de emergência e sinais de pronto-socorro.</p>
         </article>
@@ -615,18 +639,20 @@
           <img
             src="assets/web/bonus-03-calendario.webp"
             alt="Capa Bônus 3 Calendário de 7 Dias na Roça do Seu Zé da Roça"
-            loading="lazy"
+            decoding="async"
             width="640"
             height="905"
           />
-          <div class="bonus-val">De <s>R$ 17,00</s> por <strong>GRÁTIS HOJE</strong></div>
+          <div class="bonus-val">De <s class="nowrap">R$ 17,00</s> por <strong class="nowrap">GRÁTIS HOJE</strong></div>
           <h3>Calendário de 7 Dias na Roça</h3>
           <p>10 páginas ilustradas com infográfico dos 3 turnos e roteiro de Manhã, Tarde e Noite ligado pelo número às receitas do livro + checklist semanal.</p>
         </article>
       </div>
 
       <div class="bonus-total-bar">
-        Somando os 3 bônus: <s>R$ 71,00</s> → <span>Hoje: R$ 0,00 (inclusos com o livro)</span>
+        <span class="btb-old">Somando os 3 bônus: <s class="nowrap">R$ 71,00</s></span>
+        <span class="btb-arrow" aria-hidden="true">→</span>
+        <span class="btb-new">Hoje: <strong class="nowrap">R$ 0,00</strong> (inclusos com o livro)</span>
       </div>
     </div>
   </section>
@@ -678,12 +704,14 @@
   <section class="section section-sand">
     <div class="container">
       <div class="sec-head">
-        <span class="kicker">FEITO PARA USAR NA COZINHA DE VERDADE</span>
+        <span class="kicker">QUEM USA NA COZINHA APROVA</span>
         <h2>O que quem já colocou o caderno na rotina anda dizendo</h2>
         <p>Relatos de leitores que imprimiram as receitas favoritas ou acompanham direto no celular.</p>
       </div>
 
-      <div class="grid-3">
+      <div class="rev-swipe-hint">← Arraste para o lado para ler mais relatos →</div>
+
+      <div class="rev-grid">
         <!-- Substituir por prints/depoimentos verificados pós-lançamento conforme fluxo de vendas -->
         <article class="rev-card">
           <div>
@@ -782,28 +810,28 @@
         </div>
 
         <div class="offer-preview-row">
-          <img src="assets/web/capa-principal.webp" alt="Capa Livro Principal" loading="lazy" width="724" height="1024" />
-          <img src="assets/web/bonus-01-feira.webp" alt="Capa Bônus 1 Lista da Feira" loading="lazy" width="640" height="905" />
-          <img src="assets/web/bonus-02-socorros.webp" alt="Capa Bônus 2 Primeiros Socorros" loading="lazy" width="640" height="905" />
-          <img src="assets/web/bonus-03-calendario.webp" alt="Capa Bônus 3 Calendário de 7 Dias na Roça" loading="lazy" width="640" height="905" />
+          <img src="assets/web/capa-principal.webp" alt="Capa Livro Principal" decoding="async" width="724" height="1024" />
+          <img src="assets/web/bonus-01-feira.webp" alt="Capa Bônus 1 Lista da Feira" decoding="async" width="640" height="905" />
+          <img src="assets/web/bonus-02-socorros.webp" alt="Capa Bônus 2 Primeiros Socorros" decoding="async" width="640" height="905" />
+          <img src="assets/web/bonus-03-calendario.webp" alt="Capa Bônus 3 Calendário de 7 Dias na Roça" decoding="async" width="640" height="905" />
         </div>
 
         <ul class="offer-list">
           <li>
             <span>✓ <strong>E-book Principal (177 páginas):</strong> 150 receitas com foto real, ícones e letra grande 15pt</span>
-            <span><s>R$ 97,00</s> Incluso</span>
+            <span><s class="nowrap">R$ 97,00</s> Incluso</span>
           </li>
           <li>
             <span>✓ <strong>Bônus 1 (8 páginas):</strong> Lista de Compras da Feira (45 itens + Kit 15 essenciais)</span>
-            <span><s>R$ 27,00</s> Grátis</span>
+            <span><s class="nowrap">R$ 27,00</s> Grátis</span>
           </li>
           <li>
             <span>✓ <strong>Bônus 2 (18 páginas):</strong> Primeiros Socorros Naturais em Casa (15 protocolos + semáforo)</span>
-            <span><s>R$ 27,00</s> Grátis</span>
+            <span><s class="nowrap">R$ 27,00</s> Grátis</span>
           </li>
           <li>
             <span>✓ <strong>Bônus 3 (10 páginas):</strong> Calendário de 7 Dias na Roça + checklist semanal</span>
-            <span><s>R$ 17,00</s> Grátis</span>
+            <span><s class="nowrap">R$ 17,00</s> Grátis</span>
           </li>
           <li>
             <span>✓ <strong>Acesso vitalício para ler no celular ou imprimir em A4</strong> (funciona até sem internet depois de baixado)</span>
@@ -813,18 +841,18 @@
 
         <div class="price-panel">
           <div class="price-badge-row">
-            <span class="price-old">Tudo junto: R$ 168,00</span>
-            <span class="off-pill">94% OFF HOJE</span>
+            <span class="price-old">Tudo junto: <span class="nowrap">R$ 168,00</span></span>
+            <span class="off-pill nowrap">94% OFF HOJE</span>
           </div>
           <div class="price-main">R$ 9,90</div>
           <div class="price-sub">pagamento único · sem mensalidade · acesso na hora por e-mail</div>
         </div>
 
         <a
-          href="https://checkout-ficticio.seuzedaroca.com.br/oferta-990"
+          href="https://pay.wiapy.com/stJtbnn2oQK"
           class="btn btn-cta btn-full js-checkout-link"
         >
-          QUERO AS 150 RECEITAS + 3 BÔNUS POR R$ 9,90 →
+          QUERO O LIVRO + 3 BÔNUS POR R$ 9,90 →
         </a>
 
         <div class="payment-icons">
@@ -939,7 +967,7 @@
             Garanta agora as <strong>150 Receitas Naturais do Seu Zé da Roça</strong> (177 páginas) + os <strong>3 Guias Bônus gratuitos</strong> por apenas <strong>R$ 9,90</strong> em pagamento único.
           </p>
           <a
-            href="https://checkout-ficticio.seuzedaroca.com.br/oferta-990"
+            href="https://pay.wiapy.com/stJtbnn2oQK"
             class="btn btn-cta js-checkout-link"
           >
             QUERO MEU CADERNO POR R$ 9,90 →
@@ -966,7 +994,7 @@
       <strong>R$ 9,90 hoje</strong>
     </div>
     <a
-      href="https://checkout-ficticio.seuzedaroca.com.br/oferta-990"
+      href="https://pay.wiapy.com/stJtbnn2oQK"
       class="btn btn-cta js-checkout-link"
     >
       Garantir agora →
@@ -982,6 +1010,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

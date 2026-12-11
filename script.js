@@ -1,10 +1,8 @@
 // ============================================================================
 // Configurações da Página de Vendas — 150 Receitas Naturais do Seu Zé da Roça
-// Quando tiver o link oficial da plataforma (Cakto, Kiwify, PerfectPay, Hotmart),
-// basta trocar apenas CONFIG.CHECKOUT_URL abaixo.
 // ============================================================================
 const CONFIG = {
-  CHECKOUT_URL: "https://checkout-ficticio.seuzedaroca.com.br/oferta-990",
+  CHECKOUT_URL: "https://pay.wiapy.com/stJtbnn2oQK",
   FORWARD_UTM: true,
 };
 
@@ -28,7 +26,7 @@ function buildCheckoutUrl(baseUrl, forwardUtm) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Links de checkout centralizados (com repasse de UTMs quando ativo)
+  // 1. Links de checkout reais (com repasse automático de UTMs quando ativo)
   const finalCheckoutUrl = buildCheckoutUrl(CONFIG.CHECKOUT_URL, CONFIG.FORWARD_UTM);
   document.querySelectorAll(".js-checkout-link").forEach((link) => {
     link.setAttribute("href", finalCheckoutUrl);
@@ -91,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeLightbox = () => {
     if (!lightbox) return;
     lightbox.classList.remove("is-open");
+    document.body.classList.remove("lightbox-open");
     document.body.style.overflow = "";
     if (lightboxImg) lightboxImg.src = "";
   };
@@ -104,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       lightboxImg.alt = caption;
       lightboxCaption.textContent = caption;
       lightbox.classList.add("is-open");
+      document.body.classList.add("lightbox-open");
       document.body.style.overflow = "hidden";
     });
   });
@@ -120,7 +120,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 4. Acordeão limpo no FAQ (ao abrir um item, fecha os outros)
+  // 4. Barra fixa mobile inteligente: oculta no Hero, oculta com #oferta na tela e com Lightbox aberto
+  const stickyBar = document.querySelector(".sticky-mobile");
+  const heroCta = document.querySelector(".hero-cta-wrap");
+  const ofertaSection = document.getElementById("oferta");
+
+  if (stickyBar && heroCta) {
+    const updateStickyVisibility = () => {
+      const heroRect = heroCta.getBoundingClientRect();
+      const passedHeroCta = heroRect.bottom < 20;
+
+      let ofertaVisible = false;
+      if (ofertaSection) {
+        const ofertaRect = ofertaSection.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        ofertaVisible = ofertaRect.top < vh - 90 && ofertaRect.bottom > 90;
+      }
+
+      const isLightboxOpen = document.body.classList.contains("lightbox-open");
+      stickyBar.classList.toggle("is-visible", passedHeroCta && !ofertaVisible && !isLightboxOpen);
+    };
+
+    window.addEventListener("scroll", updateStickyVisibility, { passive: true });
+    window.addEventListener("resize", updateStickyVisibility, { passive: true });
+    updateStickyVisibility();
+  }
+
+  // 5. Acordeão limpo no FAQ (ao abrir um item, fecha os outros)
   const faqItems = Array.from(document.querySelectorAll(".faq-list details"));
   faqItems.forEach((item) => {
     item.addEventListener("toggle", () => {
